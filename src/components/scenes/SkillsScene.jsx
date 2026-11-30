@@ -1,0 +1,125 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Monitor, Server, Smartphone, Palette } from "lucide-react";
+import "./SkillsScene.css";
+
+const skillCategories = [
+  {
+    title: "Frontend",
+    icon: Monitor,
+    color: "hsl(250, 90%, 65%)",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
+  },
+  {
+    title: "Backend",
+    icon: Server,
+    color: "hsl(160, 80%, 50%)",
+    skills: ["PHP", "Laravel", "Node.js", "MySQL", "Python"],
+  },
+  {
+    title: "Mobile & Game",
+    icon: Smartphone,
+    color: "hsl(25, 95%, 60%)",
+    skills: ["Flutter", "React Native", "Unity", "C#"],
+  },
+  {
+    title: "Design Tools",
+    icon: Palette,
+    color: "hsl(340, 80%, 65%)",
+    skills: ["Figma", "Adobe XD", "Photoshop", "Canva"],
+  },
+];
+
+function SkillCard({ category, index, scrollYProgress }) {
+  const Icon = category.icon;
+
+  const cardStart = 0.15 + index * 0.15;
+  const opacity = useTransform(
+    scrollYProgress,
+    [cardStart, cardStart + 0.08, 0.85, 0.95],
+    [0, 1, 1, 0],
+  );
+  const scale = useTransform(
+    scrollYProgress,
+    [cardStart, cardStart + 0.1],
+    [0.85, 1],
+  );
+  const rotateY = useTransform(
+    scrollYProgress,
+    [cardStart, cardStart + 0.12],
+    [15, 0],
+  );
+
+  return (
+    <motion.div
+      className="skill-card"
+      style={{ opacity, scale, rotateY, perspective: 800 }}
+    >
+      <div className="skill-card-header">
+        <div
+          className="skill-card-icon"
+          style={{ background: `${category.color}22`, color: category.color }}
+        >
+          <Icon size={22} strokeWidth={1.8} />
+        </div>
+        <h3 className="skill-card-title">{category.title}</h3>
+      </div>
+      <div className="skill-card-list">
+        {category.skills.map((skill) => (
+          <div key={skill} className="skill-item">
+            <div className="skill-dot" style={{ background: category.color }} />
+            <span>{skill}</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function SkillsScene() {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+
+  const titleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.1, 0.85, 0.95],
+    [0, 1, 1, 0],
+  );
+  const titleY = useTransform(scrollYProgress, [0, 0.1], [30, 0]);
+
+  // Horizontal scroll driven by vertical scroll
+  const cardsX = useTransform(scrollYProgress, [0.12, 0.8], ["0%", "-55%"]);
+  const cardsOpacity = useTransform(scrollYProgress, [0.85, 0.95], [1, 0]);
+
+  return (
+    <div ref={containerRef} className="skills-scene">
+      <div className="skills-sticky">
+        <div className="skills-content">
+          <motion.h2
+            className="skills-title"
+            style={{ opacity: titleOpacity, y: titleY }}
+          >
+            <span className="skills-title-gradient">MY SKILLS</span>
+          </motion.h2>
+
+          <motion.div
+            className="skills-cards-track"
+            style={{ x: cardsX, opacity: cardsOpacity }}
+          >
+            {skillCategories.map((cat, i) => (
+              <SkillCard
+                key={cat.title}
+                category={cat}
+                index={i}
+                scrollYProgress={scrollYProgress}
+              />
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}

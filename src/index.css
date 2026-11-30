@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-primary: #f4f3ef;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #e8e7e2;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --text-primary: #151515;
+  --text-secondary: #4a4a46;
+  --text-muted: #777770;
+  --accent-primary: #151515;
+  --accent-secondary: #777770;
+  --accent-gradient: linear-gradient(135deg, #151515, #777770);
+  --glass-border: rgba(21, 21, 21, 0.14);
+  --glass-blur: 12px;
+  --font-heading: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+::selection {
+  background: #151515;
+  color: #ffffff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aaa9a2;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #151515;
+}

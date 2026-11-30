@@ -1,0 +1,37 @@
+.animated-text {
+  display: inline-block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.animated-text-word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.28em;
+}
+
+.animated-text-word:last-child {
+  margin-right: 0;
+}
+
+.animated-text-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transform-origin: center bottom;
+}
+
+.word-by-word {
+  display: inline;
+  line-height: 1.7;
+}
+
+.word-by-word-item {
+  display: inline-block;
+  margin-right: 0.32em;
+  will-change: transform, opacity, filter;
+  transform-origin: center bottom;
+}
+
+.word-by-word-item:last-child {
+  margin-right: 0;
+}

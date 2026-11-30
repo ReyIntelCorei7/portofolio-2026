@@ -1,0 +1,57 @@
+.gradient-orbs {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+  border: 1px solid rgba(21, 21, 21, 0.08);
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: #d8d7d1;
+  opacity: 0.38;
+  top: -150px;
+  right: -150px;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: #c7c6bf;
+  opacity: 0.28;
+  bottom: -120px;
+  left: -120px;
+}
+
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: #ffffff;
+  opacity: 0.6;
+  top: 40%;
+  left: 30%;
+}
+
+@media (max-width: 768px) {
+  .orb-1 {
+    width: 350px;
+    height: 350px;
+  }
+  .orb-2 {
+    width: 300px;
+    height: 300px;
+  }
+  .orb-3 {
+    width: 250px;
+    height: 250px;
+  }
+}

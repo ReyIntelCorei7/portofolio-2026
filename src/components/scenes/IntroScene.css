@@ -1,0 +1,194 @@
+.intro-scene {
+  position: relative;
+  height: 300vh;
+}
+
+.intro-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      transparent 0 150px,
+      #777770 151px 152px,
+      transparent 153px
+    ),
+    linear-gradient(#f4f3ef, #f4f3ef);
+}
+
+.intro-bg-gradient {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22 !important;
+  background:
+    radial-gradient(
+      circle at 12% 70%,
+      transparent 0 110px,
+      rgba(21, 21, 21, 0.18) 111px 112px,
+      transparent 113px
+    ),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 28px,
+      rgba(21, 21, 21, 0.025) 29px 30px
+    );
+  pointer-events: none;
+}
+
+.intro-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  width: min(900px, 88vw);
+  min-height: 260px;
+  justify-content: center;
+  border: 1px solid rgba(21, 21, 21, 0.42);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle, rgba(21, 21, 21, 0.14) 1px, transparent 1.5px) 0
+      0/16px 16px,
+    rgba(255, 255, 255, 0.78);
+  box-shadow: 18px 18px 0 #151515;
+}
+
+.intro-content::before {
+  content: "PORTFOLIO • 2026";
+  position: absolute;
+  top: -28px;
+  left: 24px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid rgba(21, 21, 21, 0.42);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.intro-name {
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.intro-name-text {
+  font-size: clamp(3.2rem, 9.5vw, 8.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: #151515;
+  background: none;
+  -webkit-text-fill-color: #151515;
+  -webkit-text-stroke: 1px #151515;
+  text-shadow:
+    5px 5px 0 #fff,
+    8px 8px 0 #151515;
+}
+
+.intro-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 2vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #151515;
+}
+
+.intro-line {
+  width: min(300px, 60vw);
+  height: 2px;
+  background: #151515;
+  transform-origin: center;
+  margin-top: 0.5rem;
+}
+
+.intro-scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #151515;
+  z-index: 2;
+}
+
+.intro-scroll-text {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .intro-scene {
+    height: 250vh;
+  }
+  .intro-sticky {
+    height: 100svh;
+  }
+  .intro-content {
+    width: calc(100vw - 32px);
+    min-height: 210px;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 #151515;
+  }
+  .intro-content::before {
+    left: 12px;
+  }
+  .intro-name-text {
+    font-size: clamp(2.05rem, 10.5vw, 4.2rem);
+    -webkit-text-stroke: 0.5px #151515;
+    text-shadow:
+      3px 3px 0 #fff,
+      5px 5px 0 #151515;
+  }
+  .intro-subtitle {
+    max-width: 280px;
+    font-size: clamp(0.68rem, 2.8vw, 0.9rem);
+    line-height: 1.5;
+  }
+  .intro-scroll-indicator {
+    bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .intro-content {
+    width: calc(100vw - 24px);
+    min-height: 190px;
+  }
+  .intro-name-text {
+    font-size: 1.85rem;
+  }
+  .intro-scroll-text {
+    display: none;
+  }
+}
