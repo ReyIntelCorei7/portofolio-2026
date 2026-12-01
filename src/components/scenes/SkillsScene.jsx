@@ -30,7 +30,7 @@ const skillCategories = [
   },
 ];
 
-function SkillCard({ category, index, scrollYProgress }) {
+function SkillCard({ category, index, scrollYProgress, storyStateRef }) {
   const Icon = category.icon;
 
   const cardStart = 0.15 + index * 0.15;
@@ -50,10 +50,24 @@ function SkillCard({ category, index, scrollYProgress }) {
     [15, 0],
   );
 
+  const handleEnter = () => {
+    if (storyStateRef?.current) {
+      storyStateRef.current.hoveredSkillIndex = index;
+    }
+  };
+
+  const handleLeave = () => {
+    if (storyStateRef?.current && storyStateRef.current.hoveredSkillIndex === index) {
+      storyStateRef.current.hoveredSkillIndex = -1;
+    }
+  };
+
   return (
     <motion.div
       className="skill-card"
       style={{ opacity, scale, rotateY, perspective: 800 }}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
     >
       <div className="skill-card-header">
         <div
@@ -76,7 +90,7 @@ function SkillCard({ category, index, scrollYProgress }) {
   );
 }
 
-export default function SkillsScene() {
+export default function SkillsScene({ storyStateRef }) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -115,6 +129,7 @@ export default function SkillsScene() {
                 category={cat}
                 index={i}
                 scrollYProgress={scrollYProgress}
+                storyStateRef={storyStateRef}
               />
             ))}
           </motion.div>

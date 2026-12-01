@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import ScrollProgress from './components/ScrollProgress'
 import GradientOrbs from './components/GradientOrbs'
+import ThreeBackground from './components/ThreeBackground'
+import ForegroundDepth from './components/ForegroundDepth'
+import StoryHud from './components/StoryHud'
 import IntroScene from './components/scenes/IntroScene'
 import AboutScene from './components/scenes/AboutScene'
 import SkillsScene from './components/scenes/SkillsScene'
@@ -12,6 +15,18 @@ import './App.css'
 
 function App() {
   const lenisRef = useRef(null)
+  const [activeSceneIdx, setActiveSceneIdx] = useState(0)
+  const scrollStateRef = useRef({
+    scroll: 0,
+    progress: 0,
+    velocity: 0,
+  })
+  const storyStateRef = useRef({
+    hoveredSkillIndex: -1,
+    activeProjectIndex: 0,
+    hoveredSocialColor: '',
+    timelineProgress: 0,
+  })
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -26,15 +41,36 @@ function App() {
 
     lenisRef.current = lenis
 
+    const unsubscribeScroll = lenis.on('scroll', ({ scroll, progress, velocity }) => {
+      scrollStateRef.current.scroll = scroll
+      scrollStateRef.current.progress = progress
+      scrollStateRef.current.velocity = velocity
+    })
+
+    let rafId = 0
     function raf(time) {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
     }
 
-    requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf)
 
     return () => {
+      cancelAnimationFrame(rafId)
+      if (typeof unsubscribeScroll === 'function') {
+        unsubscribeScroll()
+      }
       lenis.destroy()
+    }
+  }, [])
+
+  const handleJumpToChapter = useCallback((selector) => {
+    const target = document.querySelector(selector)
+    if (!target) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { duration: 1.1 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' })
     }
   }, [])
 
@@ -43,8 +79,24 @@ function App() {
       {/* Background ambient effects */}
       <GradientOrbs />
 
+      {/* Scroll-driven 3D storytelling canvas */}
+      <ThreeBackground
+        scrollStateRef={scrollStateRef}
+        storyStateRef={storyStateRef}
+        onActiveSceneChange={setActiveSceneIdx}
+      />
+
+      {/* Subtle foreground parallax depth motes */}
+      <ForegroundDepth scrollStateRef={scrollStateRef} />
+
       {/* Video-like scroll progress bar */}
       <ScrollProgress />
+
+      {/* Interactive story chapter navigator */}
+      <StoryHud
+        activeSceneIdx={activeSceneIdx}
+        onJumpToChapter={handleJumpToChapter}
+      />
 
       {/* Scene 1: Cinematic Opening */}
       <IntroScene />
@@ -53,16 +105,16 @@ function App() {
       <AboutScene />
 
       {/* Scene 3: Skills Showcase */}
-      <SkillsScene />
+      <SkillsScene storyStateRef={storyStateRef} />
 
       {/* Scene 4: Projects Gallery */}
-      <ProjectsScene />
+      <ProjectsScene storyStateRef={storyStateRef} />
 
       {/* Scene 5: Journey Timeline */}
       <TimelineScene />
 
       {/* Scene 6: Contact & Closing */}
-      <ContactScene />
+      <ContactScene storyStateRef={storyStateRef} />
     </div>
   )
 }

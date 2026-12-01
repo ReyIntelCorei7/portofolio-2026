@@ -12,24 +12,17 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 49.9%,
-      rgba(21, 21, 21, 0.08) 50%,
-      transparent 50.1%
-    ),
-    #f4f3ef;
+  padding: 20px 0 64px;
 }
 
 .timeline-content {
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+  max-width: 600px;
+  margin: 0 auto 0 4.5vw;
+  padding: 0 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.1rem;
 }
 
 .timeline-title {
@@ -37,7 +30,7 @@
   font-size: clamp(0.7rem, 1.5vw, 0.85rem);
   font-weight: 600;
   letter-spacing: 0.3em;
-  text-align: center;
+  text-align: left;
 }
 
 .timeline-title-gradient {
@@ -53,8 +46,9 @@
 }
 
 .timeline-line {
+  display: none;
   position: absolute;
-  left: 50%;
+  left: 18px;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -65,30 +59,28 @@
 }
 
 .timeline-milestones {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   position: relative;
 }
 
 .milestone {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   position: relative;
-  min-height: 70px;
+  min-height: 0;
 }
 
-.milestone-left {
-  flex-direction: row-reverse;
-}
-
+.milestone-left,
 .milestone-right {
   flex-direction: row;
 }
 
 .milestone-node {
+  display: none;
   position: absolute;
-  left: 50%;
+  left: 18px;
   transform: translateX(-50%);
   z-index: 3;
 }
@@ -103,11 +95,15 @@
 }
 
 .milestone-card {
-  width: calc(50% - 30px);
-  background: #fff;
+  width: 100%;
+  margin-left: 0;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1.5px solid #151515;
   border-radius: 12px;
-  box-shadow: 7px 7px 0 #151515;
+  box-shadow: 6px 6px 0 #151515;
   position: relative;
   overflow: hidden;
 }
@@ -155,32 +151,52 @@
   line-height: 1.5;
 }
 
+@media (max-width: 960px) {
+  .timeline-content {
+    max-width: 680px;
+    margin: 0 auto;
+    max-height: calc(100svh - 84px);
+    overflow-y: auto;
+  }
+  .timeline-title {
+    text-align: center;
+  }
+}
+
 @media (max-width: 768px) {
   .timeline-scene {
     height: 350vh;
   }
   .timeline-sticky {
     height: 100svh;
+    padding: 16px 0 64px;
   }
   .timeline-content {
-    max-height: calc(100svh - 32px);
+    max-height: calc(100svh - 84px);
     overflow-y: auto;
     padding: 0 12px;
     gap: 1rem;
   }
+  .timeline-milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
   .timeline-line {
+    display: block;
     left: 16px;
   }
   .milestone {
     flex-direction: row !important;
   }
   .milestone-node {
+    display: block;
     left: 16px;
   }
   .milestone-card {
     width: calc(100% - 42px);
     margin-left: 38px;
-    padding: 1rem;
+    padding: 0.85rem 1rem;
     box-shadow: 5px 5px 0 #151515;
   }
   .milestone-desc {

@@ -20,7 +20,7 @@ const socials = [
   },
 ];
 
-export default function ContactScene() {
+export default function ContactScene({ storyStateRef }) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -118,6 +118,17 @@ export default function ContactScene() {
                   style={{ opacity: socialOpacities[i], y: socialYs[i] }}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
+                  onMouseEnter={() => {
+                    if (storyStateRef?.current) {
+                      storyStateRef.current.hoveredSocialColor =
+                        s.label === "GitHub" ? "#151515" : s.color;
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    if (storyStateRef?.current) {
+                      storyStateRef.current.hoveredSocialColor = "";
+                    }
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

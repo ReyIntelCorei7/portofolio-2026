@@ -13,8 +13,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle, rgba(21, 21, 21, 0.12) 1px, transparent 1.5px) 0
-      0/18px 18px,
-    #f4f3ef;
+      0/18px 18px;
 }
 
 .skills-content {
@@ -54,11 +53,17 @@
   width: 320px;
   min-height: 270px;
   background:
-    linear-gradient(#fff 34px, #151515 35px 36px, transparent 37px), #fff;
+    linear-gradient(
+      rgba(255, 255, 255, 0.82) 34px,
+      #151515 35px 36px,
+      transparent 37px
+    ),
+    rgba(255, 255, 255, 0.74);
   border: 1.5px solid #151515;
   border-radius: 14px;
   box-shadow: 10px 10px 0 #151515;
-  backdrop-filter: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: 3.5rem 2rem 2rem;
   display: flex;
   flex-direction: column;

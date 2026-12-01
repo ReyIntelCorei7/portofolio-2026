@@ -7,7 +7,7 @@
   position: relative;
   width: 100%;
   height: 600vh;
-  background-color: var(--bg-primary);
+  background-color: transparent;
   color: var(--text-primary);
   font-family: var(--font-body);
 }
@@ -24,8 +24,7 @@
   justify-content: center;
   background:
     radial-gradient(circle, rgba(21, 21, 21, 0.12) 1px, transparent 1.5px) 0
-      0/18px 18px,
-    #f4f3ef;
+      0/18px 18px;
 }
 
 /* Background grid pattern */
@@ -146,16 +145,17 @@
 .project-fullscreen-card {
   position: relative;
   z-index: 5;
-  width: min(1180px, 92vw);
-  max-height: min(720px, 88vh);
-  background: #fff;
+  width: min(1040px, 86vw);
+  max-height: min(650px, 84vh);
+  background: rgba(255, 255, 255, 0.78);
   border: 1.5px solid #151515;
   border-radius: 18px;
-  backdrop-filter: none;
-  padding: 44px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 38px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 34px;
   align-items: center;
   box-shadow: 14px 14px 0 #151515;
   overflow: hidden;
@@ -336,13 +336,14 @@
 .project-preview-mockup {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 11;
+  min-height: 360px;
   background: #fff;
   border: 1.5px solid #151515;
   border-radius: 12px;
   box-shadow: 8px 8px 0 #151515;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .mockup-window-header {
@@ -381,7 +382,7 @@
 .mockup-window-body {
   position: relative;
   flex: 1;
-  padding: 24px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -394,6 +395,7 @@
 .mockup-feature-badge {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 8px;
   padding: 6px 12px;
   border-radius: 8px;
@@ -408,8 +410,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 20px;
+  gap: 6px;
+  padding: 8px 0;
+  width: 100%;
 }
 
 .mockup-icon-box {
@@ -456,6 +459,17 @@
   border-radius: 50%;
   background: #151515;
   box-shadow: none;
+}
+
+/* Project image in mockup */
+.mockup-project-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid #151515;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 #151515;
 }
 
 /* ==========================================================================
@@ -522,19 +536,32 @@
    ========================================================================== */
 @media (max-width: 1024px) {
   .project-fullscreen-card {
-    padding: 34px;
-    gap: 28px;
+    padding: 26px;
+    gap: 20px;
     grid-template-columns: 1fr;
-    max-height: 85vh;
+    max-height: 86vh;
     overflow-y: auto;
   }
 
   .project-visual-col {
-    display: none;
+    display: flex;
+    order: -1;
+  }
+
+  .project-preview-mockup {
+    min-height: 230px;
+  }
+
+  .mockup-window-body {
+    padding: 12px 14px;
+  }
+
+  .device-3d-stage {
+    height: 150px;
   }
 
   .project-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .projects-tracker-bar {

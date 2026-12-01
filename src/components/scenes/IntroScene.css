@@ -16,10 +16,9 @@
     radial-gradient(
       circle at 85% 15%,
       transparent 0 150px,
-      #777770 151px 152px,
+      rgba(119, 119, 112, 0.45) 151px 152px,
       transparent 153px
-    ),
-    linear-gradient(#f4f3ef, #f4f3ef);
+    );
 }
 
 .intro-bg-gradient {
@@ -59,7 +58,7 @@
   align-items: center;
   gap: 1.5rem;
   padding: 0 1.5rem;
-  width: min(900px, 88vw);
+  width: min(820px, 84vw);
   min-height: 260px;
   justify-content: center;
   border: 1px solid rgba(21, 21, 21, 0.42);
@@ -67,7 +66,9 @@
   background:
     radial-gradient(circle, rgba(21, 21, 21, 0.14) 1px, transparent 1.5px) 0
       0/16px 16px,
-    rgba(255, 255, 255, 0.78);
+    rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: 18px 18px 0 #151515;
 }
 

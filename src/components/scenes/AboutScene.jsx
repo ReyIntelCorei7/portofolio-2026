@@ -39,12 +39,12 @@ export default function AboutScene() {
   // Stats
   const statsOpacity = useTransform(
     scrollYProgress,
-    [0.45, 0.6, 0.8, 0.95],
+    [0.42, 0.54, 0.8, 0.95],
     [0, 1, 1, 0],
   );
-  const stat1Y = useTransform(scrollYProgress, [0.45, 0.58], [50, 0]);
-  const stat2Y = useTransform(scrollYProgress, [0.5, 0.63], [50, 0]);
-  const stat3Y = useTransform(scrollYProgress, [0.55, 0.68], [50, 0]);
+  const stat1Y = useTransform(scrollYProgress, [0.42, 0.52], [32, 0]);
+  const stat2Y = useTransform(scrollYProgress, [0.45, 0.55], [32, 0]);
+  const stat3Y = useTransform(scrollYProgress, [0.48, 0.58], [32, 0]);
   const statYValues = [stat1Y, stat2Y, stat3Y];
 
   // Fade all
@@ -72,7 +72,12 @@ export default function AboutScene() {
               style={{ scale: avatarScale, opacity: avatarOpacity }}
             >
               <div className="about-avatar">
-                <span className="about-avatar-initials">RP</span>
+                <img
+                  src="/reynara.jpeg?v=2"
+                  alt="Foto Reynara Pratama"
+                  className="about-avatar-photo"
+                  loading="eager"
+                />
               </div>
               <div className="about-avatar-ring" />
             </motion.div>

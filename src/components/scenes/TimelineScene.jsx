@@ -18,10 +18,10 @@ function MilestoneCard({ milestone, index, scrollYProgress, total }) {
   const Icon = iconMap[milestone.icon];
   const isLeft = index % 2 === 0;
 
-  const start = 0.1 + (index / total) * 0.7;
-  const end = start + 0.1;
+  const start = 0.06 + (index / total) * 0.52;
+  const end = start + 0.08;
 
-  const opacity = useTransform(scrollYProgress, [start, end, 0.9, 1], [0, 1, 1, 0]);
+  const opacity = useTransform(scrollYProgress, [start, end, 0.88, 0.98], [0, 1, 1, 0]);
   const x = useTransform(scrollYProgress, [start, end], [isLeft ? -40 : 40, 0]);
   const scale = useTransform(scrollYProgress, [start, end], [0.85, 1]);
 

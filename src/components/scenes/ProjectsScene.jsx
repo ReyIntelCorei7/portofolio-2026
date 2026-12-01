@@ -1,76 +1,47 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import {
   Laptop,
   Smartphone,
-  Gamepad2,
-  Layers,
   Code2,
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
+import ProjectDevice3D from "../ProjectDevice3D";
 import "./ProjectsScene.css";
 
 const PROJECTS_DATA = [
   {
     id: 1,
     number: "01",
-    title: "EduConnect",
-    category: "Web Application",
+    title: "YAGATAW HOTEL",
+    category: "UI/UX Landing Page",
     description:
-      "Platform pembelajaran online interaktif untuk siswa SMK dengan fitur video conference, quiz, dan tracking progress.",
-    tech: ["React", "Node.js", "MongoDB", "Socket.io"],
-    color: "hsl(250, 90%, 65%)",
+      "Landing page hotel bergaya elegan dengan informasi fasilitas, galeri, culinary, dan tempat peristirahatan terbaik.",
+    tech: ["HTML", "CSS", "JavaScript", "Figma"],
+    color: "hsl(210, 35%, 45%)",
     icon: Laptop,
+    image: "/YAGATAW HOTEL.png",
     demoLink: "#",
     codeLink: "#",
-    range: [0.1, 0.17, 0.28, 0.33],
-    badgeLabel: "Fullstack Platform",
+    range: [0.1, 0.18, 0.43, 0.49],
+    badgeLabel: "Hotel UI/UX Design",
   },
   {
     id: 2,
     number: "02",
-    title: "FoodieGo",
-    category: "Mobile Application",
+    title: "TOKOPEDIA CLONE",
+    category: "Landing Page",
     description:
-      "Aplikasi delivery makanan lokal dengan fitur real-time tracking, payment gateway, dan review system.",
-    tech: ["Flutter", "Firebase", "Google Maps API"],
-    color: "hsl(160, 80%, 50%)",
+      "Implementasi halaman toko online bertema Tokopedia menggunakan HTML, CSS, JavaScript, dan framework Bootstrap.",
+    tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    color: "hsl(145, 55%, 40%)",
     icon: Smartphone,
+    image: "/tokped.png",
     demoLink: "#",
     codeLink: "#",
-    range: [0.32, 0.39, 0.5, 0.55],
-    badgeLabel: "Mobile App",
-  },
-  {
-    id: 3,
-    number: "03",
-    title: "PixelQuest",
-    category: "Game Development",
-    description:
-      "Game 2D platformer dengan pixel art style, 20+ level, boss fights, dan leaderboard online.",
-    tech: ["Unity", "C#", "Photoshop"],
-    color: "hsl(25, 95%, 60%)",
-    icon: Gamepad2,
-    demoLink: "#",
-    codeLink: "#",
-    range: [0.54, 0.61, 0.72, 0.77],
-    badgeLabel: "Indie Game",
-  },
-  {
-    id: 4,
-    number: "04",
-    title: "BrandForge",
-    category: "UI/UX Design",
-    description:
-      "Redesign complete branding dan UI/UX untuk startup e-commerce lokal, meningkatkan conversion rate 40%.",
-    tech: ["Figma", "Adobe XD", "Illustrator"],
-    color: "hsl(340, 80%, 65%)",
-    icon: Layers,
-    demoLink: "#",
-    codeLink: "#",
-    range: [0.76, 0.83, 0.94, 0.99],
-    badgeLabel: "Design System",
+    range: [0.51, 0.59, 0.94, 0.99],
+    badgeLabel: "E-Commerce Clone",
   },
 ];
 
@@ -167,8 +138,8 @@ function ProjectCard({ project, scrollYProgress }) {
           </div>
         </div>
 
-        {/* Right Column: Interactive Mockup Visual */}
-        <div className="project-visual-col" aria-hidden="true">
+        {/* Right Column: Interactive 3D Hardware Showcase */}
+        <div className="project-visual-col">
           <div className="project-preview-mockup">
             <div className="mockup-window-header">
               <span className="mockup-dot red" />
@@ -186,9 +157,18 @@ function ProjectCard({ project, scrollYProgress }) {
               </div>
 
               <div className="mockup-center-graphic">
-                <div className="mockup-icon-box">
-                  <IconComponent size={32} />
-                </div>
+                {project.image ? (
+                  <ProjectDevice3D
+                    image={project.image}
+                    variant={project.id === 1 ? "laptop" : "phone"}
+                    accentColor={project.color}
+                    title={project.title}
+                  />
+                ) : (
+                  <div className="mockup-icon-box">
+                    <IconComponent size={32} />
+                  </div>
+                )}
                 <div className="mockup-preview-label">{project.title}</div>
               </div>
 
@@ -212,12 +192,18 @@ function ProjectCard({ project, scrollYProgress }) {
  * Height: 600vh, Sticky frame: 100vh
  * Features scroll-driven title entrance and 4 fullscreen zoom project crossfades
  */
-export function ProjectsScene() {
+export function ProjectsScene({ storyStateRef }) {
   const containerRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (storyStateRef?.current) {
+      storyStateRef.current.activeProjectIndex = v >= 0.5 ? 1 : 0;
+    }
   });
 
   // Section title "MY PROJECTS" appears first (0 - 0.1 progress)

@@ -1,0 +1,37 @@
+.device-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 215px;
+  cursor: grab;
+  touch-action: pan-y;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-3d-stage:active {
+  cursor: grabbing;
+}
+
+.device-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.device-3d-hint {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #151515;
+  background: rgba(244, 243, 239, 0.9);
+  border: 1px solid #151515;
+  border-radius: 999px;
+  padding: 2px 8px;
+  pointer-events: none;
+}
