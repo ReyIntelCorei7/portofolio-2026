@@ -169,37 +169,56 @@
   }
   .timeline-sticky {
     height: 100svh;
-    padding: 16px 0 64px;
+    padding: 12px 0 60px;
   }
   .timeline-content {
-    max-height: calc(100svh - 84px);
+    max-height: calc(100svh - 76px);
     overflow-y: auto;
     padding: 0 12px;
-    gap: 1rem;
+    gap: 0.7rem;
   }
   .timeline-milestones {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.42rem;
   }
   .timeline-line {
     display: block;
-    left: 16px;
+    left: 14px;
   }
   .milestone {
     flex-direction: row !important;
+    min-height: 0;
   }
   .milestone-node {
     display: block;
-    left: 16px;
+    left: 14px;
+  }
+  .milestone-node-inner {
+    width: 11px;
+    height: 11px;
+    box-shadow: 2px 2px 0 #151515;
   }
   .milestone-card {
-    width: calc(100% - 42px);
-    margin-left: 38px;
-    padding: 0.85rem 1rem;
-    box-shadow: 5px 5px 0 #151515;
+    width: calc(100% - 34px);
+    margin-left: 32px;
+    padding: 0.52rem 0.75rem;
+    box-shadow: 4px 4px 0 #151515;
+  }
+  .milestone-year-badge {
+    font-size: 0.56rem;
+    padding: 0.12rem 0.42rem;
+    margin-bottom: 0.18rem;
+  }
+  .milestone-card-header {
+    gap: 0.35rem;
+    margin-bottom: 0.14rem;
+  }
+  .milestone-title {
+    font-size: 0.78rem;
   }
   .milestone-desc {
-    font-size: 0.76rem;
+    font-size: 0.69rem;
+    line-height: 1.32;
   }
 }

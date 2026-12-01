@@ -42,9 +42,10 @@
 
 .skills-cards-track {
   display: flex;
-  padding-left: calc(50vw - 139px);
-  padding-right: calc(50vw - 139px);
-  gap: 0.85rem;
+  width: max-content;
+  padding-left: max(2rem, calc(50vw - 160px));
+  padding-right: max(2rem, calc(50vw - 160px));
+  gap: 1rem;
   will-change: transform;
 }
 
@@ -143,21 +144,34 @@
   }
   .skills-sticky {
     height: 100svh;
+    padding-bottom: 52px;
   }
   .skills-content {
-    gap: 1.5rem;
-    padding: 0 0.75rem;
+    gap: 1.15rem;
+    padding: 0;
   }
   .skills-title {
-    margin-left: 1rem;
+    margin-left: 1.25rem;
   }
   .skills-cards-track {
-    padding: 0 1.25rem;
+    padding-left: calc(50vw - min(135px, calc(50vw - 24px)));
+    padding-right: calc(50vw - min(135px, calc(50vw - 24px)));
     gap: 0.85rem;
   }
   .skill-card {
-    width: min(278px, calc(100vw - 48px));
-    min-height: 250px;
+    width: min(270px, calc(100vw - 48px));
+    min-height: 225px;
+    padding: 2.85rem 1.35rem 1.35rem;
+    gap: 1rem;
     box-shadow: 7px 7px 0 #151515;
+  }
+  .skill-card-header {
+    padding-bottom: 0.75rem;
+  }
+  .skill-card-list {
+    gap: 0.48rem;
+  }
+  .skill-item {
+    font-size: 0.84rem;
   }
 }

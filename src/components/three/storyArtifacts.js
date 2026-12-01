@@ -311,7 +311,7 @@ export function createStoryArtifacts(parentGroup) {
 
   const tempColor = new THREE.Color();
 
-  function update(weights, time, storyState) {
+  function update(weights, time, storyState, isPortrait = false) {
     // 0. Intro Blueprint
     const w0 = weights[0];
     setGroupOpacity(introGroup, w0);
@@ -341,17 +341,20 @@ export function createStoryArtifacts(parentGroup) {
     setGroupOpacity(skillsGroup, w2);
     if (skillsGroup.visible) {
       const hoveredSkill = storyState?.hoveredSkillIndex ?? -1;
+      const xSpread = isPortrait ? 0.46 : 1;
+      const ySpread = isPortrait ? 1.15 : 1;
       skillEntries.forEach((entry, i) => {
         const isHovered = hoveredSkill === i;
         const targetHighlight = isHovered ? 1 : 0;
         entry.highlight += (targetHighlight - entry.highlight) * 0.12;
 
         const floatY = Math.sin(time * 1.4 + i * 1.3) * 0.08;
-        const focusScale = 0.72 + w2 * 0.32 + entry.highlight * 0.48;
+        const baseScale = isPortrait ? 0.62 : 0.72;
+        const focusScale = baseScale + w2 * 0.28 + entry.highlight * 0.42;
         entry.wrap.scale.setScalar(focusScale);
         entry.wrap.position.set(
-          entry.basePos.x * (0.7 + w2 * 0.3) * (1 - entry.highlight * 0.1),
-          entry.basePos.y + floatY,
+          entry.basePos.x * xSpread * (0.7 + w2 * 0.3) * (1 - entry.highlight * 0.1),
+          entry.basePos.y * ySpread + floatY,
           entry.basePos.z + entry.highlight * 1.15,
         );
         entry.wrap.rotation.y = time * (0.55 + entry.highlight * 1.1) + i;

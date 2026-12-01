@@ -229,7 +229,8 @@ export default function ThreeBackground({
       const choreo = evaluateChoreography(fromIdx, toIdx, localT);
 
       const isCompact = window.innerWidth <= 960;
-      const aspectBoost = Math.max(0, 1.35 - camera.aspect) * 2.1;
+      const isPortrait = camera.aspect < 0.9;
+      const aspectBoost = Math.max(0, 1.35 - camera.aspect) * 2.25;
       camera.position.x += (choreo.cameraPos[0] - camera.position.x) * 0.08;
       camera.position.y += (choreo.cameraPos[1] - camera.position.y) * 0.08;
       camera.position.z +=
@@ -246,9 +247,13 @@ export default function ThreeBackground({
       pointer.x += (pointer.targetX - pointer.x) * 0.06;
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
-      // On compact/mobile viewports where cards center horizontally, lift sculpture into upper framing
-      const groupXScale = isCompact ? 0.22 : 1;
-      const compactYOffset = isCompact && activeSceneIdx !== 2 ? 1.55 : 0;
+      // On compact/mobile viewports where cards center horizontally, frame sculpture neatly above/around cards
+      const groupXScale = isCompact ? 0.18 : 1;
+      const compactYOffset = isCompact && activeSceneIdx !== 2 ? 1.9 : 0;
+      const targetGroupScale = isPortrait && activeSceneIdx !== 2 ? 0.78 : 1;
+      rootGroup.scale.x += (targetGroupScale - rootGroup.scale.x) * 0.08;
+      rootGroup.scale.y += (targetGroupScale - rootGroup.scale.y) * 0.08;
+      rootGroup.scale.z += (targetGroupScale - rootGroup.scale.z) * 0.08;
       rootGroup.position.x +=
         (choreo.groupPos[0] * groupXScale - rootGroup.position.x) * 0.08;
       rootGroup.position.y +=
@@ -273,7 +278,7 @@ export default function ThreeBackground({
       rootGroup.rotation.z += (rotZ - rootGroup.rotation.z) * 0.08;
 
       // Update story-driven 3D artifacts
-      storyArtifacts.update(weights, elapsedTime, storyStateRef?.current);
+      storyArtifacts.update(weights, elapsedTime, storyStateRef?.current, isPortrait);
 
       // Ring motion
       ringGroup.scale.setScalar(choreo.ringScale);

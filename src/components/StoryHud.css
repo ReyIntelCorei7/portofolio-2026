@@ -91,10 +91,13 @@
 
 @media (max-width: 768px) {
   .story-hud {
-    left: 12px;
-    bottom: 12px;
-    padding: 7px 9px;
-    gap: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    padding: 5px 8px;
+    gap: 8px;
     box-shadow: 3px 3px 0 #151515;
   }
 
@@ -103,8 +106,25 @@
   }
 
   .story-hud-dot {
-    width: 21px;
-    height: 19px;
-    font-size: 0.56rem;
+    width: 24px;
+    height: 22px;
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .story-hud {
+    gap: 6px;
+    padding: 5px 7px;
+  }
+
+  .story-hud-meta {
+    display: none;
+  }
+
+  .story-hud-dot {
+    width: 25px;
+    height: 23px;
+    font-size: 0.58rem;
   }
 }

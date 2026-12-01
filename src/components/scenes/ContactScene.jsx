@@ -124,7 +124,18 @@ export default function ContactScene({ storyStateRef }) {
                         s.label === "GitHub" ? "#151515" : s.color;
                     }
                   }}
+                  onFocus={() => {
+                    if (storyStateRef?.current) {
+                      storyStateRef.current.hoveredSocialColor =
+                        s.label === "GitHub" ? "#151515" : s.color;
+                    }
+                  }}
                   onMouseLeave={() => {
+                    if (storyStateRef?.current) {
+                      storyStateRef.current.hoveredSocialColor = "";
+                    }
+                  }}
+                  onBlur={() => {
                     if (storyStateRef?.current) {
                       storyStateRef.current.hoveredSocialColor = "";
                     }

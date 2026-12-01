@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Monitor, Server, Smartphone, Palette } from "lucide-react";
 import "./SkillsScene.css";
@@ -62,12 +62,19 @@ function SkillCard({ category, index, scrollYProgress, storyStateRef }) {
     }
   };
 
+  const handleToggleTap = () => {
+    if (!storyStateRef?.current) return;
+    storyStateRef.current.hoveredSkillIndex =
+      storyStateRef.current.hoveredSkillIndex === index ? -1 : index;
+  };
+
   return (
     <motion.div
       className="skill-card"
       style={{ opacity, scale, rotateY, perspective: 800 }}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
+      onClick={handleToggleTap}
     >
       <div className="skill-card-header">
         <div
@@ -92,10 +99,30 @@ function SkillCard({ category, index, scrollYProgress, storyStateRef }) {
 
 export default function SkillsScene({ storyStateRef }) {
   const containerRef = useRef(null);
+  const trackRef = useRef(null);
+  const [maxScrollX, setMaxScrollX] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
+
+  useEffect(() => {
+    const updateMaxScroll = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const overflow = Math.max(0, track.scrollWidth - window.innerWidth);
+      setMaxScrollX(overflow);
+    };
+    updateMaxScroll();
+    const ro = new ResizeObserver(updateMaxScroll);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", updateMaxScroll);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateMaxScroll);
+    };
+  }, []);
 
   const titleOpacity = useTransform(
     scrollYProgress,
@@ -104,8 +131,8 @@ export default function SkillsScene({ storyStateRef }) {
   );
   const titleY = useTransform(scrollYProgress, [0, 0.1], [30, 0]);
 
-  // Horizontal scroll driven by vertical scroll
-  const cardsX = useTransform(scrollYProgress, [0.12, 0.8], ["0%", "-55%"]);
+  // Horizontal scroll driven accurately by measured overflow across all viewport widths
+  const cardsX = useTransform(scrollYProgress, [0.12, 0.82], [0, -maxScrollX]);
   const cardsOpacity = useTransform(scrollYProgress, [0.85, 0.95], [1, 0]);
 
   return (
@@ -120,6 +147,7 @@ export default function SkillsScene({ storyStateRef }) {
           </motion.h2>
 
           <motion.div
+            ref={trackRef}
             className="skills-cards-track"
             style={{ x: cardsX, opacity: cardsOpacity }}
           >
