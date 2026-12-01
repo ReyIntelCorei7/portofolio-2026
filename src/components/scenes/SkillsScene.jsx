@@ -104,7 +104,7 @@ export default function SkillsScene({ storyStateRef }) {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
 
   useEffect(() => {

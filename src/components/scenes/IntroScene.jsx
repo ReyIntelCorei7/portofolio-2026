@@ -8,7 +8,7 @@ export default function IntroScene() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
 
   const subtitleOpacity = useTransform(scrollYProgress, [0.25, 0.4], [0, 1]);

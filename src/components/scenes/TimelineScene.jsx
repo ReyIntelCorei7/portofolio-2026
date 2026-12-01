@@ -55,7 +55,7 @@ export default function TimelineScene() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end start'],
+    offset: ['start start', 'end end'],
   });
 
   const titleOpacity = useTransform(scrollYProgress, [0, 0.08, 0.88, 0.95], [0, 1, 1, 0]);

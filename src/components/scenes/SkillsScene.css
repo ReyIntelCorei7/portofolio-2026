@@ -143,8 +143,9 @@
     height: 400vh;
   }
   .skills-sticky {
-    height: 100svh;
-    padding-bottom: 52px;
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: 56px;
   }
   .skills-content {
     gap: 1.15rem;

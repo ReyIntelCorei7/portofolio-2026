@@ -17,7 +17,7 @@
   top: 0;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -584,7 +584,7 @@
     padding: 18px 16px;
     gap: 14px;
     border-radius: 16px;
-    max-height: calc(100svh - 76px);
+    max-height: calc(100dvh - 76px);
   }
 
   .project-preview-mockup {
@@ -660,7 +660,7 @@
 
   .project-fullscreen-card {
     width: calc(100vw - 24px);
-    max-height: calc(100svh - 74px);
+    max-height: calc(100dvh - 74px);
     padding: 14px 14px;
     gap: 10px;
     box-shadow: 7px 7px 0 #151515;

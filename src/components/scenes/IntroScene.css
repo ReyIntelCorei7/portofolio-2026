@@ -151,8 +151,9 @@
     height: 250vh;
   }
   .intro-sticky {
-    height: 100svh;
-    padding: 16px 0 64px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px 0 68px;
   }
   .intro-content {
     width: calc(100vw - 28px);

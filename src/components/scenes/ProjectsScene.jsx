@@ -227,6 +227,7 @@ export function ProjectsScene({ storyStateRef }) {
 
   // Overall scene bottom progress line
   const progressLineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const progressBarOpacity = useTransform(scrollYProgress, [0, 0.04, 0.94, 1], [0, 1, 1, 0]);
 
   return (
     <section
@@ -281,12 +282,12 @@ export function ProjectsScene({ storyStateRef }) {
         </div>
 
         {/* Bottom scene progress bar */}
-        <div className="projects-bottom-progress">
+        <motion.div className="projects-bottom-progress" style={{ opacity: progressBarOpacity }}>
           <motion.div
             className="projects-bottom-progress-fill"
             style={{ scaleX: progressLineScaleX }}
           />
-        </div>
+        </motion.div>
       </div>
     </section>
   );
