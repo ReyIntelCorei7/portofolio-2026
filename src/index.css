@@ -11,10 +11,13 @@
   --accent-primary: #151515;
   --accent-secondary: #777770;
   --accent-gradient: linear-gradient(135deg, #151515, #777770);
+  --sakura-blush: #e9a6b5;
+  --hanko-red: #c8372d;
   --glass-border: rgba(21, 21, 21, 0.14);
   --glass-blur: 12px;
   --font-heading: "Archivo Black", "Arial Black", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
+  --font-kanji: "Noto Serif JP", serif;
 }
 
 *,

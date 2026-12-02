@@ -14,6 +14,7 @@ const PROJECTS_DATA = [
   {
     id: 1,
     number: "01",
+    kanji: "宿",
     title: "YAGATAW HOTEL",
     category: "UI/UX Landing Page",
     description:
@@ -30,6 +31,7 @@ const PROJECTS_DATA = [
   {
     id: 2,
     number: "02",
+    kanji: "商",
     title: "TOKOPEDIA CLONE",
     category: "Landing Page",
     description:
@@ -100,6 +102,7 @@ function ProjectCard({ project, scrollYProgress }) {
               <IconComponent size={14} />
               <span>{project.category}</span>
             </div>
+            <span className="jp-project-kanji" aria-hidden="true">{project.kanji}</span>
           </div>
 
           <h3 className="project-title">{project.title}</h3>

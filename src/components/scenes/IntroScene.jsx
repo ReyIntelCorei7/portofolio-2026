@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { AnimatedText } from "../AnimatedText";
+import { IntroSumieLayer } from "../sumie/JapaneseDetails";
 import "./IntroScene.css";
 
 export default function IntroScene() {
@@ -39,11 +40,15 @@ export default function IntroScene() {
         {/* Noise overlay */}
         <div className="intro-noise" />
 
+        {/* Sumi-e mountains, pine, and swaying tanzaku branch */}
+        <IntroSumieLayer />
+
         {/* Main content */}
         <motion.div
           className="intro-content"
           style={{ opacity: fadeOutOpacity, scale: fadeOutScale }}
         >
+          <span className="jp-card-hanko" aria-hidden="true">玲</span>
           {/* Name - character by character */}
           <h1 className="intro-name">
             <AnimatedText

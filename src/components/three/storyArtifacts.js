@@ -14,7 +14,6 @@ const PROJECT_ACCENTS = [
 
 const BASE_STONE = new THREE.Color('#dad8cf');
 const BASE_WIRE = new THREE.Color('#151515');
-const ACCENT_DARK = new THREE.Color('#232320');
 
 function createWireOverlay(geometry, opacity = 0.25) {
   const edges = new THREE.EdgesGeometry(geometry);
@@ -229,50 +228,63 @@ export function createStoryArtifacts(parentGroup) {
   parentGroup.add(projectsBgGroup);
 
   // ---------------------------------------------------------------------------
-  // 4. TIMELINE: 6 Ascending Milestone Nodes (2022 -> 2025)
+  // 4. HONORS: 3D Laurel Crown & 8 Orbiting Certificate Gem Nodes (2025-2026)
   // ---------------------------------------------------------------------------
-  const timelineGroup = new THREE.Group();
-  const spineGeo = track(
-    new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, -2.2, 0),
-      new THREE.Vector3(0, 2.2, 0),
-    ]),
+  const honorsGroup = new THREE.Group();
+  const crownCoreGeo = track(new THREE.OctahedronGeometry(0.65, 0));
+  const crownCoreMat = tagBaseOpacity(
+    track(
+      new THREE.MeshStandardMaterial({
+        color: BASE_STONE.clone(),
+        roughness: 0.35,
+        metalness: 0.35,
+        flatShading: true,
+      }),
+    ),
+    0.85,
   );
-  const spineMat = tagBaseOpacity(
-    track(new THREE.LineBasicMaterial({ color: 0x151515 })),
-    0.28,
-  );
-  timelineGroup.add(new THREE.Line(spineGeo, spineMat));
+  const crownCoreMesh = new THREE.Mesh(crownCoreGeo, crownCoreMat);
+  const crownWire = createWireOverlay(crownCoreGeo, 0.34);
+  track(crownWire.edges);
+  tagBaseOpacity(track(crownWire.mat), 0.34);
 
-  const milestoneNodeGeo = track(new THREE.OctahedronGeometry(0.18, 0));
-  const milestoneRingGeo = track(new THREE.TorusGeometry(0.32, 0.012, 8, 32));
-  const milestoneNodes = Array.from({ length: 6 }, (_, i) => {
-    const y = -1.75 + i * 0.7;
-    const nodeMat = tagBaseOpacity(
+  const laurelRingGeo = track(new THREE.TorusGeometry(2.3, 0.015, 8, 72));
+  const laurelMat = tagBaseOpacity(
+    track(new THREE.MeshBasicMaterial({ color: BASE_WIRE.clone() })),
+    0.26,
+  );
+  const laurelRingA = new THREE.Mesh(laurelRingGeo, laurelMat);
+  laurelRingA.rotation.x = Math.PI * 0.36;
+  const laurelRingB = new THREE.Mesh(laurelRingGeo, laurelMat);
+  laurelRingB.rotation.y = Math.PI * 0.34;
+  laurelRingB.rotation.x = -Math.PI * 0.22;
+
+  const gemGeo = track(new THREE.OctahedronGeometry(0.14, 0));
+  const honorGems = Array.from({ length: 8 }, (_, i) => {
+    const gemMat = tagBaseOpacity(
       track(
         new THREE.MeshStandardMaterial({
           color: BASE_STONE.clone(),
-          roughness: 0.4,
-          metalness: 0.25,
+          roughness: 0.38,
+          metalness: 0.28,
           flatShading: true,
         }),
       ),
-      0.85,
+      0.86,
     );
-    const ringMat = tagBaseOpacity(
-      track(new THREE.MeshBasicMaterial({ color: 0x151515 })),
-      0.22,
+    const mesh = new THREE.Mesh(gemGeo, gemMat);
+    const angle = (i / 8) * Math.PI * 2;
+    mesh.position.set(
+      Math.cos(angle) * 2.3,
+      Math.sin(angle * 2) * 0.45,
+      Math.sin(angle) * 2.3,
     );
-    const wrap = new THREE.Group();
-    wrap.position.set(Math.sin(i * 0.9) * 0.28, y, Math.cos(i * 0.9) * 0.22);
-    const nodeMesh = new THREE.Mesh(milestoneNodeGeo, nodeMat);
-    const haloMesh = new THREE.Mesh(milestoneRingGeo, ringMat);
-    haloMesh.rotation.x = Math.PI * 0.35;
-    wrap.add(nodeMesh, haloMesh);
-    timelineGroup.add(wrap);
-    return { wrap, nodeMat, ringMat, haloMesh, activeStrength: 0 };
+    honorsGroup.add(mesh);
+    return { mesh, gemMat, baseAngle: angle };
   });
-  parentGroup.add(timelineGroup);
+
+  honorsGroup.add(crownCoreMesh, crownWire.line, laurelRingA, laurelRingB);
+  parentGroup.add(honorsGroup);
 
   // ---------------------------------------------------------------------------
   // 5. CONTACT: Signal Beacon Sphere + Expanding Pulse Rings
@@ -375,21 +387,34 @@ export function createStoryArtifacts(parentGroup) {
       projectsBgGroup.rotation.y = Math.sin(time * 0.35) * 0.08;
     }
 
-    // 4. Timeline Journey Nodes
+    // 4. Honors Laurel Crown (synced to active certificate tier color)
     const w4 = weights[4];
-    setGroupOpacity(timelineGroup, w4);
-    if (timelineGroup.visible) {
-      const tlProg = storyState?.timelineProgress ?? 0.5;
-      const unlockedFloat = tlProg * 6.2;
-      milestoneNodes.forEach((node, i) => {
-        const isActive = unlockedFloat >= i + 0.55 ? 1 : 0;
-        node.activeStrength += (isActive - node.activeStrength) * 0.12;
-        const s = 0.72 + node.activeStrength * 0.55;
-        node.wrap.scale.setScalar(s * (0.65 + w4 * 0.35));
-        node.wrap.rotation.y = time * (0.4 + node.activeStrength * 0.8) + i;
-        node.haloMesh.rotation.z = time * (0.5 + node.activeStrength);
-        node.nodeMat.color.copy(BASE_STONE).lerp(ACCENT_DARK, node.activeStrength * 0.85);
-        node.ringMat.opacity = (0.18 + node.activeStrength * 0.55) * w4;
+    setGroupOpacity(honorsGroup, w4);
+    if (honorsGroup.visible) {
+      const certHex = storyState?.activeCertColor || '#d4a017';
+      const activeCertIdx = storyState?.activeCertIndex ?? 0;
+      tempColor.set(certHex);
+
+      crownCoreMat.color.lerp(tempColor, 0.08);
+      crownWire.mat.color.copy(BASE_WIRE).lerp(tempColor, 0.5);
+      laurelMat.color.copy(BASE_WIRE).lerp(tempColor, 0.45);
+
+      crownCoreMesh.rotation.y = time * 0.42;
+      crownWire.line.rotation.y = time * 0.42;
+      laurelRingA.rotation.z = time * 0.18;
+      laurelRingB.rotation.z = -time * 0.22;
+
+      honorGems.forEach((gem, i) => {
+        const isSelected = i === activeCertIdx % 8;
+        const a = gem.baseAngle + time * 0.22;
+        gem.mesh.position.set(
+          Math.cos(a) * 2.3,
+          Math.sin(a * 2 + time * 0.6) * 0.45,
+          Math.sin(a) * 2.3,
+        );
+        gem.mesh.scale.setScalar((isSelected ? 1.55 : 0.85) * (0.7 + w4 * 0.3));
+        gem.mesh.rotation.y = time * 0.9 + i;
+        gem.gemMat.color.lerp(isSelected ? tempColor : BASE_STONE, 0.12);
       });
     }
 

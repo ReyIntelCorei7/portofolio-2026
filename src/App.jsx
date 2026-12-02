@@ -4,12 +4,13 @@ import ScrollProgress from './components/ScrollProgress'
 import GradientOrbs from './components/GradientOrbs'
 import ThreeBackground from './components/ThreeBackground'
 import ForegroundDepth from './components/ForegroundDepth'
+import SakuraCanvas from './components/sumie/SakuraCanvas'
 import StoryHud from './components/StoryHud'
 import IntroScene from './components/scenes/IntroScene'
 import AboutScene from './components/scenes/AboutScene'
 import SkillsScene from './components/scenes/SkillsScene'
 import ProjectsScene from './components/scenes/ProjectsScene'
-import TimelineScene from './components/scenes/TimelineScene'
+import CertificatesScene from './components/scenes/CertificatesScene'
 import ContactScene from './components/scenes/ContactScene'
 import './App.css'
 
@@ -24,8 +25,9 @@ function App() {
   const storyStateRef = useRef({
     hoveredSkillIndex: -1,
     activeProjectIndex: 0,
+    activeCertColor: '#d4a017',
+    activeCertIndex: 0,
     hoveredSocialColor: '',
-    timelineProgress: 0,
   })
 
   useEffect(() => {
@@ -89,6 +91,9 @@ function App() {
       {/* Subtle foreground parallax depth motes */}
       <ForegroundDepth scrollStateRef={scrollStateRef} />
 
+      {/* Living sakura petals & sumi-e ink motes */}
+      <SakuraCanvas scrollStateRef={scrollStateRef} />
+
       {/* Video-like scroll progress bar */}
       <ScrollProgress />
 
@@ -110,8 +115,8 @@ function App() {
       {/* Scene 4: Projects Gallery */}
       <ProjectsScene storyStateRef={storyStateRef} />
 
-      {/* Scene 5: Journey Timeline */}
-      <TimelineScene />
+      {/* Scene 5: 3D Certificates & Honors Vault */}
+      <CertificatesScene storyStateRef={storyStateRef} />
 
       {/* Scene 6: Contact & Closing */}
       <ContactScene storyStateRef={storyStateRef} />

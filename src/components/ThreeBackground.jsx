@@ -205,7 +205,6 @@ export default function ThreeBackground({
         toIdx,
         localT,
         activeSceneIdx,
-        rawLocal,
         weights,
       } = computeSceneTimeline(rawScrollY, smoothedScrollProgress, sceneRanges);
 
@@ -213,16 +212,6 @@ export default function ThreeBackground({
         lastReportedScene = activeSceneIdx;
         if (typeof onActiveSceneChange === 'function') {
           onActiveSceneChange(activeSceneIdx);
-        }
-      }
-
-      if (storyStateRef?.current) {
-        if (activeSceneIdx === 4) {
-          storyStateRef.current.timelineProgress = rawLocal;
-        } else if (activeSceneIdx < 4) {
-          storyStateRef.current.timelineProgress = 0;
-        } else {
-          storyStateRef.current.timelineProgress = 1;
         }
       }
 
