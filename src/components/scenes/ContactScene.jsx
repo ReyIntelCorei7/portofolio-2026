@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Code2, Camera, Briefcase, Mail } from "lucide-react";
-import { ContactSumieHorizon } from "../sumie/JapaneseDetails";
 import "./ContactScene.css";
 
 const socials = [
@@ -76,10 +75,8 @@ export default function ContactScene({ storyStateRef }) {
       <div className="contact-sticky">
         {/* Background gradient */}
         <div className="contact-bg-gradient" />
-        <ContactSumieHorizon />
 
         <motion.div className="contact-content" style={{ scale: overallScale }}>
-          <span className="jp-card-hanko" aria-hidden="true">縁</span>
           {/* "LET'S" */}
           <motion.span
             className="contact-lets"

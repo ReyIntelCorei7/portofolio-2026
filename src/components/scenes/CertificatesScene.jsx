@@ -128,7 +128,7 @@ export default function CertificatesScene({ storyStateRef }) {
           {/* Header & Filter */}
           <div className="certificates-header">
             <div>
-              <p className="certificates-kicker">05 // CREDENTIALS &amp; HONORS • 誉</p>
+              <p className="certificates-kicker">05 // CREDENTIALS & HONORS</p>
               <h2 className="certificates-heading">CERTIFICATES (2025–2026)</h2>
             </div>
 

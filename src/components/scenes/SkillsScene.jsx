@@ -1,34 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Monitor, Server, Smartphone, Palette } from "lucide-react";
-import { SkillsRippleLayer } from "../sumie/JapaneseDetails";
 import "./SkillsScene.css";
 
 const skillCategories = [
   {
     title: "Frontend",
-    kanji: "表",
     icon: Monitor,
     color: "hsl(250, 90%, 65%)",
     skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
   },
   {
     title: "Backend",
-    kanji: "裏",
     icon: Server,
     color: "hsl(160, 80%, 50%)",
     skills: ["PHP", "Laravel", "Node.js", "MySQL", "Python"],
   },
   {
     title: "Mobile & Game",
-    kanji: "動",
     icon: Smartphone,
     color: "hsl(25, 95%, 60%)",
     skills: ["Flutter", "React Native", "Unity", "C#"],
   },
   {
     title: "Design Tools",
-    kanji: "美",
     icon: Palette,
     color: "hsl(340, 80%, 65%)",
     skills: ["Figma", "Adobe XD", "Photoshop", "Canva"],
@@ -89,7 +84,6 @@ function SkillCard({ category, index, scrollYProgress, storyStateRef }) {
           <Icon size={22} strokeWidth={1.8} />
         </div>
         <h3 className="skill-card-title">{category.title}</h3>
-        <span className="jp-skill-kanji" aria-hidden="true">{category.kanji}</span>
       </div>
       <div className="skill-card-list">
         {category.skills.map((skill) => (
@@ -144,7 +138,6 @@ export default function SkillsScene({ storyStateRef }) {
   return (
     <div ref={containerRef} className="skills-scene">
       <div className="skills-sticky">
-        <SkillsRippleLayer />
         <div className="skills-content">
           <motion.h2
             className="skills-title"

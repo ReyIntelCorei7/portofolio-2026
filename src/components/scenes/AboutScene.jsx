@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { WordByWord } from "../AnimatedText";
-import { AboutSakuraWash } from "../sumie/JapaneseDetails";
 import "./AboutScene.css";
 
 const stats = [
@@ -54,12 +53,10 @@ export default function AboutScene() {
   return (
     <div ref={containerRef} className="about-scene">
       <div className="about-sticky">
-        <AboutSakuraWash />
         <motion.div
           className="about-content"
           style={{ opacity: contentOpacity }}
         >
-          <span className="jp-card-hanko" aria-hidden="true">道</span>
           {/* Section title */}
           <motion.h2
             className="about-title"
@@ -82,7 +79,6 @@ export default function AboutScene() {
                   loading="eager"
                 />
               </div>
-              <span className="jp-avatar-seal" aria-hidden="true">玲</span>
               <div className="about-avatar-ring" />
             </motion.div>
 

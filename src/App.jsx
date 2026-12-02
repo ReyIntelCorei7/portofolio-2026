@@ -4,7 +4,6 @@ import ScrollProgress from './components/ScrollProgress'
 import GradientOrbs from './components/GradientOrbs'
 import ThreeBackground from './components/ThreeBackground'
 import ForegroundDepth from './components/ForegroundDepth'
-import SakuraCanvas from './components/sumie/SakuraCanvas'
 import StoryHud from './components/StoryHud'
 import IntroScene from './components/scenes/IntroScene'
 import AboutScene from './components/scenes/AboutScene'
@@ -90,9 +89,6 @@ function App() {
 
       {/* Subtle foreground parallax depth motes */}
       <ForegroundDepth scrollStateRef={scrollStateRef} />
-
-      {/* Living sakura petals & sumi-e ink motes */}
-      <SakuraCanvas scrollStateRef={scrollStateRef} />
 
       {/* Video-like scroll progress bar */}
       <ScrollProgress />
